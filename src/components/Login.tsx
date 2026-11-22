@@ -2,6 +2,10 @@ import { useState } from "react";
 
 function Login() {
   const [error, setError] = useState<string>("");
+  //   I know this is bad practice but it is best to just use it now
+  const [rememberMe, setRememberMe] = useState<boolean>(
+    Boolean(localStorage.getItem("loginState")),
+  );
 
   function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     // Clear out any previous error messages
@@ -18,6 +22,9 @@ function Login() {
     // I'll add a proper backend check later on
     if (email === "mrbeast@gmail.com" && password === "pass123") {
       alert("You have entered the correct email");
+
+      if (rememberMe)
+        localStorage.setItem("loginState", JSON.stringify({ email, password }));
     } else {
       setError("You have entered the wrong login details");
     }
@@ -78,6 +85,9 @@ function Login() {
               <input
                 type="checkbox"
                 className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                onClick={() => {
+                  setRememberMe(rememberMe ? false : true);
+                }}
               />
               <span>Remember me</span>
             </label>
