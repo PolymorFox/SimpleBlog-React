@@ -101,6 +101,10 @@ function BlogHomePage() {
       <TopBar />
       <main className="mx-auto max-w-2xl px-6 pb-20 pt-10">
         <div className="mb-8">
+          <h1 className="text-2xl font-normal">
+            <span className="font-bold text-blue-600">Simple</span>{" "}
+            <span className="text-black">Space</span>
+          </h1>
           <h1 className="mb-2 text-[32px] font-extrabold tracking-tight text-slate-900">
             Latest Stories
           </h1>

@@ -6,8 +6,8 @@ function App() {
     <>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Login />} />
-          <Route path="/blog" element={<BlogHomePage />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/" element={<BlogHomePage />} />
         </Routes>
       </BrowserRouter>
     </>

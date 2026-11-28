@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 function Login() {
   const [error, setError] = useState<string>("");
+  const navigate = useNavigate();
   //   I know this is bad practice but it is best to just use it now
   const [rememberMe, setRememberMe] = useState<boolean>(
     Boolean(localStorage.getItem("loginState")),
@@ -21,7 +23,7 @@ function Login() {
 
     // I'll add a proper backend check later on
     if (email === "mrbeast@gmail.com" && password === "pass123") {
-      alert("You have entered the correct email");
+      navigate("/blog");
 
       if (rememberMe)
         localStorage.setItem("loginState", JSON.stringify({ email, password }));
