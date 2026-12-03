@@ -9,7 +9,7 @@ function Login() {
     Boolean(localStorage.getItem("loginState")),
   );
 
-  function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+  async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     // Clear out any previous error messages
     setError("");
 
@@ -22,8 +22,20 @@ function Login() {
     const password = data.get("password") as string;
 
     // I'll add a proper backend check later on
-    if (email === "mrbeast@gmail.com" && password === "pass123") {
-      navigate("/blog");
+
+    const response = await fetch("http://localhost:3000/api/user/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password,
+      }),
+    });
+
+    if (response.ok) {
+      navigate("/");
 
       if (rememberMe)
         localStorage.setItem("loginState", JSON.stringify({ email, password }));
